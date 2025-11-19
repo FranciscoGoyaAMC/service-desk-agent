@@ -1,14 +1,10 @@
+#IMPORTS
 from pathlib import Path
 import re
 import pathlib
 from typing import TypedDict, Optional, List, Dict, Literal
 import os
 from dotenv import load_dotenv
-
-load_dotenv()
-API_KEY = os.getenv("GEMINI_API_KEY")
-
-# LangChain e Gemini
 from langchain_google_genai import ChatGoogleGenerativeAI, GoogleGenerativeAIEmbeddings
 from langchain_core.messages import SystemMessage, HumanMessage
 from langchain_core.prompts import ChatPromptTemplate
@@ -16,11 +12,7 @@ from langchain.chains.combine_documents import create_stuff_documents_chain
 from langchain_community.document_loaders import PyMuPDFLoader
 from langchain_community.vectorstores import FAISS
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-
-# LangGraph
 from langgraph.graph import StateGraph, START, END
-
-# Pydantic
 from pydantic import BaseModel, Field
 
 # ==========================================================
